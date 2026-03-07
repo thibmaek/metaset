@@ -16,16 +16,16 @@ jobs:
         with:
           fetch-depth: 0  # full history for changelog since last tag
 
-      - name: Install Nix
-        uses: DeterminateSystems/determinate-nix-action@v3
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: 'go.mod'
 
       - name: Test
-        run: nix develop --command go test ./...
+        run: go test ./...
 
       - name: 'Build all'
-        run: |
-          echo "Forcing to use nix-shell because required for cgo https://nixos.wiki/wiki/Go#Using_cgo_on_NixOS"
-          nix-shell -p go_1_26 gcc --run "make build_all"
+        run: make build_all
 
       - name: Generate changelog
         run: |
