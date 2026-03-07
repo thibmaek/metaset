@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  test-build-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create release and upload assets
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history for changelog since last tag
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Test
+        run: nix develop --command go test ./...
+
+      - name: Build binaries
+        run: nix develop --command make build_all
+
+      - name: Generate changelog
+        run: |
+          TAG="${{ github.ref_name }}"
+          TAGS=( $(git tag -l --sort=-v:refname) )
+          PREV=""
+          for i in "${!TAGS[@]}"; do
+            if [[ "${TAGS[$i]}" == "$TAG" ]]; then
+              if (( i+1 < ${#TAGS[@]} )); then PREV="${TAGS[$i+1]}"; fi
+              break
+            fi
+          done
+          if [[ -n "$PREV" ]]; then
+            {
+              echo "## Changes since $PREV"
+              echo ""
+              git log "$PREV".."$TAG" --pretty=format:'- %s' --no-merges
+            } > release-notes.md
+          else
+            {
+              echo "## Initial release"
+              echo ""
+              git log "$TAG" --pretty=format:'- %s' --no-merges
+            } > release-notes.md
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: false
+          body_path: release-notes.md
+          files: |
+            bin/metaset-darwin-arm64
+            bin/metaset-darwin-amd64
+            bin/metaset-linux-amd64
+            bin/metaset-linux-arm64
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
