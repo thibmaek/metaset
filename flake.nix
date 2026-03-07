@@ -19,6 +19,7 @@
           packages = [
             pkgs.bashInteractive
             pkgs.go_1_26
+            pkgs.gcc
           ];
         };
       }

@@ -22,3 +22,6 @@ jobs:
       
       - name: 'Build'
         run: nix develop --command make build
+    
+      - name: 'Build all'
+        run: nix-shell -p go gcc --run "make build_all"
