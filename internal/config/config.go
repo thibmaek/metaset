@@ -10,19 +10,19 @@ type Config struct {
 }
 
 func Load() Config {
-	base := os.Getenv("OPENAI_BASE_URL")
+	base := os.Getenv("METASET_OPENAI_BASE_URL")
 	if base == "" {
 		base = "http://localhost:4000"
 	}
 
-	model := os.Getenv("OPENAI_MODEL")
+	model := os.Getenv("METASET_OPENAI_MODEL")
 	if model == "" {
 		model = "gpt-4o-mini"
 	}
 
 	return Config{
 		OpenAIBaseURL: base,
-		OpenAIAPIKey:  os.Getenv("OPENAI_API_KEY"),
+		OpenAIAPIKey:  os.Getenv("METASET_OPENAI_API_KEY"),
 		Model:         model,
 		Genres: []string{
 			"Acid",

@@ -28,9 +28,9 @@ Guidance for coding agents working in this repository.
 
 Loaded from environment (and `.env` via `godotenv` in `main`):
 
-- `OPENAI_BASE_URL` (default: `http://localhost:4000`)
-- `OPENAI_API_KEY` (optional, used as bearer token)
-- `OPENAI_MODEL` (default: `gpt-4o-mini`)
+- `METASET_OPENAI_BASE_URL` (default: `http://localhost:4000`)
+- `METASET_OPENAI_API_KEY` (optional, used as bearer token)
+- `METASET_OPENAI_MODEL` (default: `gpt-4o-mini`)
 
 ## Common Commands
 

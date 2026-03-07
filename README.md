@@ -27,11 +27,11 @@ go run ./cmd/metaset [path]
 
 Configuration is read from the environment (and from `.env` via [godotenv](https://github.com/joho/godotenv) if present).
 
-| Variable            | Description                          | Default              |
-|---------------------|--------------------------------------|----------------------|
-| `OPENAI_BASE_URL`   | OpenAI API–compatible base URL       | `http://localhost:4000` |
-| `OPENAI_API_KEY`    | Optional bearer token                | (none)               |
-| `OPENAI_MODEL`      | Model name for inference             | `gpt-4o-mini`        |
+| Variable                      | Description                          | Default              |
+|-------------------------------|--------------------------------------|----------------------|
+| `METASET_OPENAI_BASE_URL`     | OpenAI API–compatible base URL       | `http://localhost:4000` |
+| `METASET_OPENAI_API_KEY`      | Optional bearer token                | (none)               |
+| `METASET_OPENAI_MODEL`        | Model name for inference             | `gpt-4o-mini`        |
 
 API key is optional for local setups that don’t use auth.
 
