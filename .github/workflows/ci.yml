@@ -24,4 +24,6 @@ jobs:
         run: nix develop --command make build
     
       - name: 'Build all'
-        run: nix-shell -p go gcc --run "make build_all"
+        run: |
+          echo "Forcing to use nix-shell because required for cgo https://nixos.wiki/wiki/Go#Using_cgo_on_NixOS"
+          nix-shell -p go_1_26 gcc --run "make build_all"
