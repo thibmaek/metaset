@@ -1,0 +1,35 @@
+---
+description: Use Make for build and related tasks instead of manual go commands
+alwaysApply: true
+---
+
+# Use Make for Builds
+
+Prefer `make` over raw `go` commands for building, cleaning, and cross-compilation.
+
+## Build
+
+- **Use** `make build` instead of `go build ./cmd/metaset` or `go build -o bin/metaset ./cmd/metaset`.
+- **Use** `make build_all` for cross-builds (darwin/linux, arm64/amd64) instead of invoking `go build` with `GOOS`/`GOARCH` manually.
+
+## Clean
+
+- **Use** `make clean` instead of `rm -rf bin/` or manual cleanup of build artifacts.
+
+## When Make Has No Target
+
+For run or test, use `go run ./cmd/metaset` or `go test ./...` only when there is no equivalent `make` target. If you add run/test targets to the Makefile, use those instead.
+
+## Examples
+
+```bash
+# Prefer
+make build
+make build_all
+make clean
+
+# Avoid (unless no make target exists)
+go build ./cmd/metaset
+GOOS=linux GOARCH=amd64 go build -o bin/metaset-linux-amd64 ./cmd/metaset
+rm -rf bin/
+```
